@@ -1,0 +1,93 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Sat Mar 28 17:44:15 2026
+# Process ID         : 12716
+# Current directory  : D:/core_z7/scripts
+# Command line       : vivado.exe -mode batch -source D:/core_z7/scripts/create_core_z7_project.tcl -log D:/core_z7/scripts/create_core_z7_project.log -journal D:/core_z7/scripts/create_core_z7_project.jou
+# Log file           : D:/core_z7/scripts/create_core_z7_project.log
+# Journal file       : D:/core_z7/scripts/create_core_z7_project.jou
+# Running On         : rahul
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i5-13420H
+# CPU Frequency      : 2611 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 12
+# Host memory        : 16858 MB
+# Swap memory        : 7035 MB
+# Total Virtual      : 23893 MB
+# Available Virtual  : 4656 MB
+#-----------------------------------------------------------
+source D:/core_z7/scripts/create_core_z7_project.tcl
+# set root      "D:/core_z7"
+# set proj_dir  "$root/vivado_project"
+# set target_part "xc7z010clg400-1"
+# puts ""
+
+# puts "===== Cora Z7 Project Creation =========================="
+===== Cora Z7 Project Creation ==========================
+# puts "  Target part : $target_part"
+  Target part : xc7z010clg400-1
+# puts "  Project dir : $proj_dir"
+  Project dir : D:/core_z7/vivado_project
+# puts ""
+
+# set zynq_parts [get_parts xc7z*]
+# if {[llength $zynq_parts] == 0} {
+#     puts "ERROR: Zynq-7000 devices (xc7z*) are NOT installed in this Vivado."
+#     puts ""
+#     puts "Fix: Run   D:/core_z7/scripts/install_zynq_dependencies.bat"
+#     puts "     OR open Xilinx Unified Installer -> Modify Vivado 2025.2"
+#     puts "           -> tick Zynq-7000 + 7 Series -> Install."
+#     puts ""
+#     puts "After installing, re-run this script."
+#     exit 1
+# }
+# create_project -force core_z7 $proj_dir -part $target_part
+create_project: Time (s): cpu = 00:00:11 ; elapsed = 00:00:07 . Memory (MB): peak = 539.910 ; gain = 225.137
+# add_files -fileset sources_1 [list \
+#     "$root/rtl/top_compare.v" \
+#     "$root/rtl/matrix_multiplier.v" \
+#     "$root/rtl/normal_matrix_multiplier.v" \
+#     "$root/rtl/seven_seg_display.v" \
+# ]
+# add_files -fileset constrs_1 [list "$root/constraints/constraints.xdc"]
+# add_files -fileset sim_1 [list "$root/sim/testbench.v"]
+# if {[file exists "$root/sim/strassen_benchmark_tb.sv"]} {
+#     add_files -fileset sim_1 [list "$root/sim/strassen_benchmark_tb.sv"]
+#     puts "INFO : Added optional strassen_benchmark_tb.sv to sim fileset."
+# } else {
+#     puts "INFO : strassen_benchmark_tb.sv not found -- skipping (non-fatal)."
+# }
+INFO : Added optional strassen_benchmark_tb.sv to sim fileset.
+# set_property top top_compare  [get_filesets sources_1]
+# set_property top testbench    [get_filesets sim_1]
+# update_compile_order -fileset sources_1
+# update_compile_order -fileset sim_1
+# if {[llength [get_boards -filter {NAME =~ *cora*z7*10*}]] > 0} {
+#     set_property BOARD_PART [lindex [get_boards -filter {NAME =~ *cora*z7*10*}] 0] [current_project]
+#     puts "INFO : Cora Z7-10 board file applied."
+# } else {
+#     puts "INFO : Cora Z7-10 board file not found in board repo -- using part-only targeting."
+#     puts "       (To add board files: Help -> Install Board Files or set BOARD_REPO_PATH)"
+# }
+INFO : Cora Z7-10 board file applied.
+# puts ""
+
+# puts "====================================================="
+=====================================================
+# puts "  Project created : $proj_dir"
+  Project created : D:/core_z7/vivado_project
+# puts "  Design top      : top_compare"
+  Design top      : top_compare
+# puts "  Simulation top  : testbench"
+  Simulation top  : testbench
+# puts "====================================================="
+=====================================================
+# puts ""
+
+# exit
+INFO: [Common 17-206] Exiting Vivado at Sat Mar 28 17:44:29 2026...

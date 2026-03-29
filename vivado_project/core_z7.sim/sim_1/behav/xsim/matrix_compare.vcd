@@ -1,0 +1,668 @@
+$date
+   Sun Mar 29 10:39:13 2026
+$end
+
+$version
+  2025.2
+  $dumpfile ("matrix_compare.vcd") 
+$end
+
+$timescale
+  1ps
+$end
+
+$scope module testbench $end
+$var reg 1 ! clk $end
+$var reg 1 " sel $end
+$var wire 7 # seg [6:0] $end
+$var wire 4 $ an [3:0] $end
+$var integer 32 % a_rows [31:0] $end
+$var integer 32 & a_cols [31:0] $end
+$var integer 32 ' b_rows [31:0] $end
+$var integer 32 ( b_cols [31:0] $end
+$var integer 32 ) elems_a [31:0] $end
+$var integer 32 * elems_b [31:0] $end
+$var reg 64 + dot_product_dynamic [63:0] $end
+$var reg 64 , classic_mult_dense [63:0] $end
+$var reg 64 - strassen_mult_dense [63:0] $end
+$var reg 64 . classic_cycles_dense [63:0] $end
+$var reg 64 / strassen_cycles_dense [63:0] $end
+$var reg 64 0 classic_mult_sparse [63:0] $end
+$var reg 64 1 strassen_mult_sparse [63:0] $end
+$var reg 64 2 classic_cycles_sparse [63:0] $end
+$var reg 64 3 strassen_cycles_sparse [63:0] $end
+$var integer 32 4 fd1 [31:0] $end
+$var integer 32 5 fd2 [31:0] $end
+$var integer 32 6 fd_out [31:0] $end
+$var integer 32 7 scan_ok [31:0] $end
+$var integer 32 8 op_char_1 [31:0] $end
+$var integer 32 9 op_char_2 [31:0] $end
+$var integer 32 : i [31:0] $end
+$var integer 32 ; j [31:0] $end
+$var integer 32 < k [31:0] $end
+$var integer 32 = idx [31:0] $end
+$var integer 32 > idx2 [31:0] $end
+$var reg 1 ? load_error $end
+$var wire 8 @ acc00 [7:0] $end
+$var wire 8 A acc01 [7:0] $end
+$var wire 8 B acc10 [7:0] $end
+$var wire 8 C acc11 [7:0] $end
+$var wire 18 D acc_dot [17:0] $end
+$var wire 8 E norm00 [7:0] $end
+$var wire 8 F norm01 [7:0] $end
+$var wire 8 G norm10 [7:0] $end
+$var wire 8 H norm11 [7:0] $end
+$scope module uut $end
+$var wire 1 I clk $end
+$var wire 1 J sel $end
+$var wire 7 # seg [6:0] $end
+$var wire 4 $ an [3:0] $end
+$var wire 8 K acc00 [7:0] $end
+$var wire 8 L acc01 [7:0] $end
+$var wire 8 M acc10 [7:0] $end
+$var wire 8 N acc11 [7:0] $end
+$var wire 8 O norm00 [7:0] $end
+$var wire 8 P norm01 [7:0] $end
+$var wire 8 Q norm10 [7:0] $end
+$var wire 8 R norm11 [7:0] $end
+$scope module acc $end
+$var wire 1 I clk $end
+$var reg 18 S dot_product [17:0] $end
+$var reg 8 T result00 [7:0] $end
+$var reg 8 U result01 [7:0] $end
+$var reg 8 V result10 [7:0] $end
+$var reg 8 W result11 [7:0] $end
+$var reg 8 X A00 [7:0] $end
+$var reg 8 Y A01 [7:0] $end
+$var reg 8 Z A10 [7:0] $end
+$var reg 8 [ A11 [7:0] $end
+$var reg 8 \ B00 [7:0] $end
+$var reg 8 ] B01 [7:0] $end
+$var reg 8 ^ B10 [7:0] $end
+$var reg 8 _ B11 [7:0] $end
+$var reg 2 ` phase [1:0] $end
+$var reg 16 a mac0_acc [15:0] $end
+$var reg 16 b mac1_acc [15:0] $end
+$var reg 8 c strassen00 [7:0] $end
+$var reg 8 d strassen01 [7:0] $end
+$var reg 8 e strassen10 [7:0] $end
+$var reg 8 f strassen11 [7:0] $end
+$var reg 4 g zero_count [3:0] $end
+$var reg 1 h sparse_enable $end
+$var reg 16 i m1 [15:0] $end
+$var reg 16 j m2 [15:0] $end
+$var reg 16 k m3 [15:0] $end
+$var reg 16 l m4 [15:0] $end
+$var reg 16 m m5 [15:0] $end
+$var reg 16 n m6 [15:0] $end
+$var reg 16 o m7 [15:0] $end
+$scope function mul_sparse $end
+$var reg 16 p mul_sparse [15:0] $end
+$var reg 8 q x [7:0] $end
+$var reg 8 r y [7:0] $end
+$upscope $end
+$scope function sat16_to_i8 $end
+$var reg 8 s sat16_to_i8 [7:0] $end
+$var reg 16 t v [15:0] $end
+$upscope $end
+$upscope $end
+$scope module norm $end
+$var wire 1 I clk $end
+$var reg 8 u result00 [7:0] $end
+$var reg 8 v result01 [7:0] $end
+$var reg 8 w result10 [7:0] $end
+$var reg 8 x result11 [7:0] $end
+$var reg 8 y A00 [7:0] $end
+$var reg 8 z A01 [7:0] $end
+$var reg 8 { A10 [7:0] $end
+$var reg 8 | A11 [7:0] $end
+$var reg 8 } B00 [7:0] $end
+$var reg 8 ~ B01 [7:0] $end
+$var reg 8 !! B10 [7:0] $end
+$var reg 8 "! B11 [7:0] $end
+$var reg 2 #! state [1:0] $end
+$scope function sat16_to_i8 $end
+$var reg 8 $! sat16_to_i8 [7:0] $end
+$var reg 16 %! v [15:0] $end
+$upscope $end
+$upscope $end
+$scope module display $end
+$var wire 1 I clk $end
+$var wire 8 &! val0 [7:0] $end
+$var wire 8 '! val1 [7:0] $end
+$var wire 8 (! val2 [7:0] $end
+$var wire 8 )! val3 [7:0] $end
+$var reg 4 *! an [3:0] $end
+$var reg 7 +! seg [6:0] $end
+$var reg 2 ,! refresh_counter [1:0] $end
+$var reg 4 -! current_value [3:0] $end
+$upscope $end
+$upscope $end
+$scope function pow3 $end
+$upscope $end
+$scope function strassen_mult_count $end
+$upscope $end
+$scope function dual_mac_cycles $end
+$upscope $end
+$scope function percent_gain $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+
+#0
+$dumpvars
+0!
+b0 !!
+0"
+b1000 "!
+bx #
+b0 #!
+b1110 $
+bx $!
+b10 %
+bx %!
+b10 &
+bx &!
+b10 '
+bx '!
+b10 (
+bx (!
+b100 )
+bx )!
+b100 *
+b1110 *!
+b111100 +
+bx +!
+b1000000000000000000000000000000 ,
+b0 ,!
+b11100101110010001000000000000 -
+bx -!
+b100000000000000000000000000000 .
+b1110010111001000100000000000 /
+b10100011110101110000101000 0
+b1001001100001111101011100 1
+b1010001111010111000010100 2
+b100100110000111110101110 3
+b11111111111111111011000111100000 4
+b11111111111111111011000111100001 5
+bx 6
+b1 7
+b101110 8
+b101110 9
+b100 :
+bx ;
+bx <
+bx =
+bx >
+0?
+bx @
+bx A
+bx B
+bx C
+bx D
+bx E
+bx F
+bx G
+bx H
+0I
+0J
+bx K
+bx L
+bx M
+bx N
+bx O
+bx P
+bx Q
+bx R
+bx S
+bx T
+bx U
+bx V
+bx W
+b10 X
+b11 Y
+b0 Z
+b100 [
+b101 \
+b110 ]
+b0 ^
+b1000 _
+b0 `
+b0 a
+b0 b
+b1010 c
+b100100 d
+b0 e
+b100000 f
+b10 g
+0h
+b1001110 i
+b10100 j
+b1111111111111100 k
+b1111111111101100 l
+b101000 m
+b1111111111101010 n
+b1111111111111000 o
+b1111111111111000 p
+b11111111 q
+b1000 r
+b100000 s
+b100000 t
+bx u
+bx v
+bx w
+bx x
+b10 y
+b11 z
+b0 {
+b100 |
+b101 }
+b110 ~
+$end
+
+#5000
+1!
+b1 #!
+b1101 $
+b1010 $!
+b1010 %!
+b1101 *!
+b1 ,!
+b111100 D
+b1010 E
+1I
+b1010 O
+b111100 S
+b1 `
+b1010 a
+b1100 b
+b1010 u
+
+#10000
+0!
+0I
+
+#15000
+1!
+b10 #!
+b1011 $
+b100100 $!
+b100100 %!
+b1010 &!
+b100100 '!
+b1011 *!
+b10 ,!
+b1010 @
+b100100 A
+b100100 F
+1I
+b1010 K
+b100100 L
+b100100 P
+b1010 T
+b100100 U
+b10 `
+b100100 s
+b100100 t
+b100100 v
+
+#20000
+0!
+0I
+
+#25000
+1!
+b11 #!
+b111 $
+b0 $!
+b0 %!
+b111 *!
+b11 ,!
+b0 G
+1I
+b0 Q
+b11 `
+b0 a
+b0 b
+b0 w
+
+#30000
+0!
+0I
+
+#35000
+1!
+b1000 #
+b0 #!
+b1110 $
+b100000 $!
+b100000 %!
+b0 (!
+b100000 )!
+b1110 *!
+b1000 +!
+b0 ,!
+b1010 -!
+b0 B
+b100000 C
+b100000 H
+1I
+b0 M
+b100000 N
+b100000 R
+b0 V
+b100000 W
+b0 `
+b100000 s
+b100000 t
+b100000 x
+
+#40000
+0!
+0I
+
+#45000
+1!
+b11001 #
+b1 #!
+b1101 $
+b1010 $!
+b1010 %!
+b1101 *!
+b11001 +!
+b1 ,!
+b100 -!
+1I
+b1 `
+b1010 a
+b1100 b
+
+#50000
+0!
+0I
+
+#55000
+1!
+b1000000 #
+b10 #!
+b1011 $
+b100100 $!
+b100100 %!
+b1011 *!
+b1000000 +!
+b10 ,!
+b0 -!
+1I
+b10 `
+b100100 s
+b100100 t
+
+#60000
+0!
+0I
+
+#65000
+1!
+b11 #!
+b111 $
+b0 $!
+b0 %!
+b111 *!
+b11 ,!
+1I
+b11 `
+b0 a
+b0 b
+
+#70000
+0!
+0I
+
+#75000
+1!
+b1000 #
+b0 #!
+b1110 $
+b100000 $!
+b100000 %!
+b1110 *!
+b1000 +!
+b0 ,!
+b1010 -!
+1I
+b0 `
+b100000 s
+b100000 t
+
+#80000
+0!
+0I
+
+#85000
+1!
+b11001 #
+b1 #!
+b1101 $
+b1010 $!
+b1010 %!
+b1101 *!
+b11001 +!
+b1 ,!
+b100 -!
+1I
+b1 `
+b1010 a
+b1100 b
+
+#90000
+0!
+0I
+
+#95000
+1!
+b1000000 #
+b10 #!
+b1011 $
+b100100 $!
+b100100 %!
+b1011 *!
+b1000000 +!
+b10 ,!
+b0 -!
+1I
+b10 `
+b100100 s
+b100100 t
+
+#100000
+0!
+1"
+0I
+1J
+
+#105000
+1!
+b11 #!
+b111 $
+b0 $!
+b0 %!
+b111 *!
+b11 ,!
+1I
+b11 `
+b0 a
+b0 b
+
+#110000
+0!
+0I
+
+#115000
+1!
+b1000 #
+b0 #!
+b1110 $
+b100000 $!
+b100000 %!
+b1110 *!
+b1000 +!
+b0 ,!
+b1010 -!
+1I
+b0 `
+b100000 s
+b100000 t
+
+#120000
+0!
+0I
+
+#125000
+1!
+b11001 #
+b1 #!
+b1101 $
+b1010 $!
+b1010 %!
+b1101 *!
+b11001 +!
+b1 ,!
+b100 -!
+1I
+b1 `
+b1010 a
+b1100 b
+
+#130000
+0!
+0I
+
+#135000
+1!
+b1000000 #
+b10 #!
+b1011 $
+b100100 $!
+b100100 %!
+b1011 *!
+b1000000 +!
+b10 ,!
+b0 -!
+1I
+b10 `
+b100100 s
+b100100 t
+
+#140000
+0!
+0I
+
+#145000
+1!
+b11 #!
+b111 $
+b0 $!
+b0 %!
+b111 *!
+b11 ,!
+1I
+b11 `
+b0 a
+b0 b
+
+#150000
+0!
+0I
+
+#155000
+1!
+b1000 #
+b0 #!
+b1110 $
+b100000 $!
+b100000 %!
+b1110 *!
+b1000 +!
+b0 ,!
+b1010 -!
+1I
+b0 `
+b100000 s
+b100000 t
+
+#160000
+0!
+0I
+
+#165000
+1!
+b11001 #
+b1 #!
+b1101 $
+b1010 $!
+b1010 %!
+b1101 *!
+b11001 +!
+b1 ,!
+b100 -!
+1I
+b1 `
+b1010 a
+b1100 b
+
+#170000
+0!
+0I
+
+#175000
+1!
+b1000000 #
+b10 #!
+b1011 $
+b100100 $!
+b100100 %!
+b1011 *!
+b1000000 +!
+b10 ,!
+b0 -!
+1I
+b10 `
+b100100 s
+b100100 t
+
+#180000
+0!
+0I
+
+#185000
+1!
+b11 #!
+b111 $
+b0 $!
+b0 %!
+b111 *!
+b11 ,!
+1I
+b11 `
+b0 a
+b0 b
+
+#190000
+0!
+0I
+
+#195000
+1!
+b1000 #
+b0 #!
+b1110 $
+b100000 $!
+b100000 %!
+b1110 *!
+b1000 +!
+b0 ,!
+b1010 -!
+1I
+b0 `
+b100000 s
+b100000 t

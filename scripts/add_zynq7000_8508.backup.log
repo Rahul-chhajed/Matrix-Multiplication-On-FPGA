@@ -1,0 +1,66 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Sat Mar 28 17:15:41 2026
+# Process ID         : 8508
+# Current directory  : D:/core_z7
+# Command line       : vivado.exe -mode batch -source D:/core_z7/scripts/add_zynq7000.tcl -log D:/core_z7/scripts/add_zynq7000.log
+# Log file           : D:/core_z7/scripts/add_zynq7000.log
+# Journal file       : D:/core_z7\vivado.jou
+# Running On         : rahul
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i5-13420H
+# CPU Frequency      : 2611 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 12
+# Host memory        : 16858 MB
+# Swap memory        : 5790 MB
+# Total Virtual      : 22648 MB
+# Available Virtual  : 2027 MB
+#-----------------------------------------------------------
+source D:/core_z7/scripts/add_zynq7000.tcl
+# set target_part "xc7z010clg400-1"
+# puts ""
+
+# puts "===== Zynq-7000 Device Availability Check ================"
+===== Zynq-7000 Device Availability Check ================
+# set available_parts [get_parts -filter {FAMILY =~ Zynq*}]
+# if {[llength $available_parts] == 0} {
+#     puts "RESULT : NO Zynq parts found in this Vivado installation."
+#     puts ""
+#     puts "ACTION : Run install_zynq_dependencies.bat to add Zynq-7000 support."
+#     puts "         Or use Xilinx Unified Installer -> Modify -> tick Zynq-7000 + 7 Series."
+# } else {
+#     set zynq7_parts [get_parts -filter {FAMILY == zynq7}]
+#     if {[llength $zynq7_parts] == 0} {
+#         puts "RESULT : Zynq UltraScale+ found but Zynq-7000 (zynq7) family is MISSING."
+#         puts ""
+#         puts "ACTION : Open Xilinx Unified Installer -> Modify Vivado 2025.2"
+#         puts "         Tick: Zynq-7000   and   7 Series"
+#         puts "         Click Install (~5-15 min download)."
+#     } else {
+#         puts "Zynq-7000 family is INSTALLED.  Parts found:"
+#         foreach p $zynq7_parts {
+#             puts "  $p"
+#         }
+#         puts ""
+#         # Check specific Cora Z7-10 part
+#         if {[catch {get_parts $target_part} result]} {
+#             puts "WARNING : Specific part '$target_part' not resolved cleanly: $result"
+#         } else {
+#             puts "OK : Target part '$target_part' is available -- ready to create project."
+#         }
+#     }
+# }
+RESULT : NO Zynq parts found in this Vivado installation.
+
+ACTION : Run install_zynq_dependencies.bat to add Zynq-7000 support.
+         Or use Xilinx Unified Installer -> Modify -> tick Zynq-7000 + 7 Series.
+# puts "==========================================================="
+===========================================================
+# puts ""
+
+INFO: [Common 17-206] Exiting Vivado at Sat Mar 28 17:15:44 2026...

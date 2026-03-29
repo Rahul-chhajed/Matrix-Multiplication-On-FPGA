@@ -1,0 +1,31 @@
+Time resolution is 1 ps
+Loaded matrix1 dimension: 2 x 2
+Loaded matrix2 dimension: 2 x 2
+Operation selected from first line: dot product (.)
+Matrix product skipped: operation marker is '.'
+Dynamic dot product (flattened): 60
+
+================ Strassen vs Normal Benchmark ================
+Matrix size: 1024 x 1024
+Sparsity model: 20% non-zero (ReLU-like)
+Assumption: 2 MACs per cycle
+
+[Dense]
+  Normal multiplies      : 1073741824
+  Strassen multiplies    : 481890304
+  Multiply reduction     : 55%
+  Normal cycles (2 MACs) : 536870912
+  Strassen cycles        : 240945152
+  Cycle gain             : 55%
+
+[Sparse 20% non-zero]
+  Normal multiplies      : 42949672
+  Strassen multiplies    : 19275612
+  Multiply reduction     : 55%
+  Normal cycles (2 MACs) : 21474836
+  Strassen cycles        : 9637806
+  Cycle gain             : 55%
+==============================================================
+
+Dot product (2x2 accelerator view): 60
+$finish called at time : 200 ns : File "D:/core_z7/sim/testbench.v" Line 347

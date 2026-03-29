@@ -1,0 +1,13 @@
+# compile verilog/system verilog design source files
+verilog xil_defaultlib  --include "../../../../../../Xilinaxvivado/2025.2/Vivado/data/rsb/busdef" \
+"../../../../../rtl/matrix_multiplier.v" \
+"../../../../../rtl/normal_matrix_multiplier.v" \
+"../../../../../rtl/seven_seg_display.v" \
+"../../../../../rtl/top_compare.v" \
+"../../../../../sim/testbench.v" \
+
+# compile glbl module
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort

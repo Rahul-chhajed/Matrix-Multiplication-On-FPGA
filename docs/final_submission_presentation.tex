@@ -1,0 +1,347 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{array}
+\usepackage{ragged2e}
+
+\graphicspath{{./}{../}}
+
+\definecolor{BrandBlue}{HTML}{103B5A}
+\definecolor{BrandTeal}{HTML}{1E7A73}
+\definecolor{BrandGold}{HTML}{D99A2B}
+\definecolor{BrandGray}{HTML}{334155}
+
+\setbeamercolor{structure}{fg=BrandBlue}
+\setbeamercolor{title}{fg=BrandBlue}
+\setbeamercolor{frametitle}{fg=BrandBlue}
+\setbeamercolor{block title}{bg=BrandBlue!10,fg=BrandBlue}
+\setbeamercolor{block body}{bg=gray!5,fg=black}
+\setbeamercolor{itemize item}{fg=BrandTeal}
+\setbeamercolor{itemize subitem}{fg=BrandTeal}
+
+\title{QCore-INT8}
+\subtitle{Final Submission Presentation\\Prototype AI Matrix Compute IP on Cora Z7}
+\author{Team Aura Farming\\Rakshit Verma\\Pratyush Kumar\\Rahul Chhajed\\Rahul Soni}
+\date{March 29, 2026}
+
+\begin{document}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\begin{frame}{Problem Statement}
+\begin{itemize}
+    \item Theme: AI Accelerator, reusable matrix compute IP for NPU and edge-AI style workloads.
+    \item Target functionality: dot product and matrix-vector compute using signed INT8 inputs.
+    \item Mandatory architectural blocks: input buffers, MAC array, accumulator, control FSM, register interface, output block.
+    \item Mandatory system requirements: streaming I/O, minimum 2 parallel MACs, configurable size of at least \(4 \times 4\), quantization by right-shift and saturation.
+    \item Goal of this repo: build and deploy a working FPGA prototype that demonstrates matrix compute, algorithmic optimization ideas, and hardware programming on Cora Z7.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Submission Summary}
+\begin{block}{What the current codebase achieves}
+\begin{itemize}
+    \item Implemented a synthesizable signed INT8 matrix compute prototype in Verilog.
+    \item Built two compute paths: baseline sequential multiply and optimized sparse-aware path.
+    \item Added a 2-lane phased MAC schedule in the accelerator path.
+    \item Added Strassen-inspired optimization logic for fixed \(2 \times 2\) matrices.
+    \item Verified functionality in simulation and successfully programmed the design onto a Cora Z7 board.
+    \item Displayed results through an external 4-digit seven-segment interface mapped on PMOD pins.
+\end{itemize}
+\end{block}
+
+\begin{alertblock}{Important scope note}
+This repository is a \textbf{working prototype}, not yet a full spec-complete QCore-INT8 IP. The implemented hardware is fixed \(2 \times 2\), uses direct ports instead of a streaming interface, and does not yet include FIFO buffers or a register-programmable control plane.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Design Architecture}
+\begin{columns}[T]
+    \column{0.58\textwidth}
+    \begin{itemize}
+        \item Top module: \texttt{top\_compare}
+        \item Accelerator path: \texttt{matrix\_multiplier}
+        \item Baseline path: \texttt{normal\_matrix\_multiplier}
+        \item Output selection by push-button \texttt{sel}
+        \item Result visualization through \texttt{seven\_seg\_display}
+    \end{itemize}
+
+    \vspace{0.4em}
+    \begin{block}{Implemented compute style}
+    \begin{itemize}
+        \item Signed INT8 operands
+        \item Saturating INT8 outputs
+        \item Parallel MAC scheduling
+        \item Sparse-aware zero skipping
+        \item Strassen-style alternate datapath
+    \end{itemize}
+    \end{block}
+
+    \column{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Block_Diagram.png}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Hardware Datapath Implemented in RTL}
+\begin{columns}[T]
+    \column{0.52\textwidth}
+    \begin{block}{Accelerator path}
+    \begin{itemize}
+        \item Signed INT8 matrix elements for \(A\) and \(B\)
+        \item Zero-count logic detects sparse workloads
+        \item If sparse, compute result using Strassen terms \(M_1 \dots M_7\)
+        \item Otherwise, use a two-phase dual-MAC schedule
+        \item Dot-product monitor exported for observation in simulation
+    \end{itemize}
+    \end{block}
+
+    \column{0.48\textwidth}
+    \begin{block}{Reference path}
+    \begin{itemize}
+        \item Sequential baseline multiply
+        \item One matrix output element generated per cycle
+        \item Used as a simple correctness reference against the accelerator datapath
+    \end{itemize}
+    \end{block}
+
+    \vspace{0.5em}
+    \begin{block}{Output block}
+    \begin{itemize}
+        \item 4-digit multiplexed seven-segment display
+        \item Lower nibble of each matrix result shown cyclically
+        \item Push-button selects accelerator versus baseline output
+    \end{itemize}
+    \end{block}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Innovation Add-Ons Implemented}
+\begin{columns}[T]
+    \column{0.5\textwidth}
+    \begin{block}{Level 1 innovations present}
+    \begin{itemize}
+        \item Sparse compute shortcut: multiply skipped when either operand is zero
+        \item Alternative compute path: Strassen-style \(2 \times 2\) formulation
+        \item Two parallel MAC lanes in the accelerator datapath
+        \item Saturating output quantization to signed INT8
+    \end{itemize}
+    \end{block}
+
+    \column{0.5\textwidth}
+    \begin{block}{Why this matters for AI workloads}
+    \begin{itemize}
+        \item ReLU activations produce many zeros, making sparse-aware compute valuable.
+        \item Fewer useful multiplies can reduce effective cycle count and switching.
+        \item Low-precision INT8 arithmetic is closer to practical edge inference deployment.
+        \item A compare-against-baseline architecture makes optimization effects easy to show.
+    \end{itemize}
+    \end{block}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Verification Strategy in This Repo}
+\begin{itemize}
+    \item The main testbench reads matrix data from \texttt{sim/matrix1.txt} and \texttt{sim/matrix2.txt}.
+    \item Two operation modes are supported in simulation:
+    \begin{itemize}
+        \item \texttt{.} for flattened dot product
+        \item \texttt{x} for matrix product
+    \end{itemize}
+    \item The testbench computes dynamic matrix multiplication behaviorally for arbitrary dimensions.
+    \item For the synthesizable RTL path, the testbench loads the top-left \(2 \times 2\) submatrices into the hardware design.
+    \item Outputs are dumped to waveform files and written to \texttt{matrix\_product\_out.txt} when matrix product mode is selected.
+    \item Additional benchmark testbench estimates Strassen versus normal arithmetic/cycle reduction for larger matrices.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Example Functional Result}
+\begin{columns}[T]
+    \column{0.48\textwidth}
+    \begin{block}{Input matrices from repo}
+    \[
+    A =
+    \begin{bmatrix}
+    2 & 3 \\
+    0 & 4
+    \end{bmatrix}
+    \qquad
+    B =
+    \begin{bmatrix}
+    5 & 6 \\
+    0 & 8
+    \end{bmatrix}
+    \]
+    \[
+    A \times B =
+    \begin{bmatrix}
+    10 & 36 \\
+    0 & 32
+    \end{bmatrix}
+    \]
+    \end{block}
+
+    \begin{block}{Observed behavior}
+    \begin{itemize}
+        \item Dot product of flattened vectors = 42
+        \item Matrix product file generated in simulation
+        \item Accelerator and baseline produce comparable visible outputs
+    \end{itemize}
+    \end{block}
+
+    \column{0.52\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{output_result.png}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Benchmarking and Algorithmic Insight}
+\begin{columns}[T]
+    \column{0.55\textwidth}
+    \begin{itemize}
+        \item The repo includes a benchmark model comparing normal multiplication with Strassen-style multiplication.
+        \item For large dense matrices, the model shows reduced multiplication count consistent with Strassen's lower asymptotic complexity.
+        \item For sparse matrices, the estimated cycle count drops further under zero-skipping assumptions.
+        \item This benchmark is a \textbf{simulation-side arithmetic model}, not a synthesized large-scale matrix engine.
+    \end{itemize}
+
+    \vspace{0.4em}
+    \begin{block}{Key takeaway}
+    The code demonstrates the \textbf{direction of acceleration}: fewer multiplies and better handling of sparse AI-style workloads, even though the final hardware prototype is still fixed at \(2 \times 2\).
+    \end{block}
+
+    \column{0.45\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{docs/result.png}
+    \vspace{0.3em}
+
+    \includegraphics[width=\linewidth]{docs/strassen vs normal.png}
+\end{columns}
+\end{frame}
+
+\begin{frame}{FPGA Implementation Results}
+\begin{columns}[T]
+    \column{0.52\textwidth}
+    \begin{block}{Implementation status}
+    \begin{itemize}
+        \item Hardware target detected: \texttt{xc7z007s}
+        \item Build target updated automatically to \texttt{xc7z007sclg400-1}
+        \item Bitstream generation completed successfully
+        \item Board programming completed successfully
+    \end{itemize}
+    \end{block}
+
+    \begin{block}{Timing}
+    \begin{itemize}
+        \item Clock constraint: 125 MHz
+        \item All user timing constraints met
+        \item Worst negative slack: 5.805 ns
+    \end{itemize}
+    \end{block}
+
+    \column{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{connected_Device.png}
+    \vspace{0.3em}
+
+    \includegraphics[width=\linewidth]{success.png}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Resource Utilization}
+\centering
+\begin{tabular}{>{\RaggedRight}p{0.48\linewidth} >{\RaggedLeft\arraybackslash}p{0.2\linewidth} >{\RaggedLeft\arraybackslash}p{0.22\linewidth}}
+\toprule
+\textbf{Resource} & \textbf{Used} & \textbf{Utilization} \\
+\midrule
+Slice LUTs & 10 & 0.07\% \\
+Slice Registers & 9 & 0.03\% \\
+Block RAM Tiles & 0 & 0.00\% \\
+DSPs & 0 & 0.00\% \\
+Bonded IOB & 13 & 13.00\% \\
+BUFGCTRL & 1 & 3.13\% \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.8em}
+\begin{block}{Interpretation}
+\begin{itemize}
+    \item The current prototype is very lightweight and fits easily on the target FPGA.
+    \item No BRAM or DSPs are used in the present RTL, which reflects the small fixed-size prototype nature of the design.
+    \item A future spec-complete QCore-INT8 would intentionally trade area for throughput by adding FIFOs, larger MAC arrays, buffering, and a true streaming datapath.
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Spec Coverage vs Current Prototype}
+\centering
+\small
+\begin{tabular}{p{0.5\linewidth} p{0.18\linewidth} p{0.24\linewidth}}
+\toprule
+\textbf{Requirement} & \textbf{Status} & \textbf{Current repo evidence} \\
+\midrule
+Signed INT8 compute & Partial & Implemented with signed INT8 operands \\
+INT32 accumulation & Not yet & Current accumulators are 16-bit / 18-bit \\
+Minimum 2 parallel MACs & Yes & Dual-MAC phased accelerator path \\
+Streaming valid/ready or AXI4-Stream & Not yet & Direct module ports used \\
+Configurable size, minimum \(4 \times 4\) & Not yet & Fixed \(2 \times 2\) hardware prototype \\
+Input buffers / FIFO & Not yet & No FIFO block in RTL \\
+Control FSM & Yes & State/phase sequencing present \\
+Register interface & Not yet & No CSR or AXI-Lite block \\
+Output quantization shift + saturation & Partial & Saturation implemented, configurable shift absent \\
+Reference model in Python/C & Not yet in repo & Verification currently testbench-driven \\
+FPGA demonstration & Yes & Bitstream generated and board programmed \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{What Was Achieved Successfully}
+\begin{itemize}
+    \item End-to-end RTL design, simulation, synthesis, implementation, bitstream generation, and FPGA programming were completed.
+    \item The project demonstrates a clean comparison between baseline multiply and optimized sparse-aware compute.
+    \item The code integrates algorithmic ideas relevant to AI acceleration:
+    \begin{itemize}
+        \item low-precision arithmetic,
+        \item limited parallel MAC execution,
+        \item sparsity exploitation,
+        \item alternate matrix dataflow.
+    \end{itemize}
+    \item The repository provides a solid foundation for evolving into a real QCore-INT8 IP with streaming I/O and scalable compute tiles.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Next Steps to Reach Full QCore-INT8}
+\begin{enumerate}
+    \item Replace fixed \(2 \times 2\) matrices with a parameterized \(4 \times 4\) or larger tiled MAC array.
+    \item Add FIFO-based streaming input and output using valid/ready or AXI4-Stream.
+    \item Upgrade accumulation to signed INT32 and add programmable right-shift plus saturation.
+    \item Add register interface for start, size, shift, status, and performance counters.
+    \item Provide a Python or C golden reference model and automate scoreboard-based verification.
+    \item Extend board demo with UART, LEDs, or memory-mapped software control for stronger live observability.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Conclusion}
+\begin{block}{Final statement}
+This submission demonstrates a \textbf{functional FPGA prototype} aligned with the AI accelerator theme: signed low-precision matrix compute, dual-MAC execution, sparse-aware optimization, simulation-based benchmarking, and successful deployment on Cora Z7.
+\end{block}
+
+\vspace{0.6em}
+\begin{itemize}
+    \item Strongest completed outcomes: working RTL, verification flow, timing closure, and FPGA programming.
+    \item Strongest innovation already visible in code: sparse-aware Strassen-style acceleration for fixed \(2 \times 2\) INT8 matrix compute.
+    \item Main future work: scale the prototype into a true reusable streaming QCore-INT8 IP that fully satisfies the original problem statement.
+\end{itemize}
+\end{frame}
+
+\end{document}

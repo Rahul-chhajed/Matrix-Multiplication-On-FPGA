@@ -1,0 +1,285 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{titlesec}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+\definecolor{BrandBlue}{HTML}{0B3C5D}
+\definecolor{BrandTeal}{HTML}{1D7874}
+\definecolor{BrandGray}{HTML}{2D3142}
+\definecolor{CodeBg}{HTML}{F4F7FB}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=BrandBlue,
+    urlcolor=BrandTeal,
+    citecolor=BrandBlue
+}
+
+\titleformat{\section}{\Large\bfseries\color{BrandBlue}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{BrandTeal}}{\thesubsection}{0.6em}{}
+
+\lstdefinestyle{verilogstyle}{
+    language=Verilog,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{BrandBlue}\bfseries,
+    commentstyle=\color{BrandTeal},
+    stringstyle=\color{BrickRed},
+    numbers=left,
+    numberstyle=\tiny\color{BrandGray},
+    stepnumber=1,
+    numbersep=8pt,
+    frame=single,
+    rulecolor=\color{BrandBlue},
+    backgroundcolor=\color{CodeBg},
+    showstringspaces=false,
+    breaklines=true,
+    tabsize=2
+}
+
+\graphicspath{{./}{../}}
+
+\title{FPGA Matrix Multiplication Implementation and Deployment Report}
+\author{Project: FPGA Hardware Accelerator}
+\date{March 28, 2026}
+
+\begin{document}
+\maketitle
+
+\section{Executive Summary}
+This document records what was implemented in the FPGA matrix multiplication project, what was deployed successfully on hardware, what problems were fixed during bring-up, and what remains as future scope. This report was prepared using the previous progress report as reference and extended with deployment evidence and runtime observations.
+
+\section{Implemented Improvements}
+\subsection{Arithmetic and Datapath Enhancements}
+\begin{enumerate}
+    \item Signed INT8-style compute flow in accelerator and reference path.
+    \item Saturation from 16-bit accumulation to INT8 output range.
+    \item Dual-MAC phased scheduling for parallel multiply-accumulate operations.
+\end{enumerate}
+
+\subsection{Algorithmic Enhancements}
+\begin{enumerate}
+    \item Strassen terms \(M_1\ldots M_7\) integrated in RTL.
+    \item Sparse-aware multiply shortcut to skip zero-operand multiplies.
+    \item Mode-selection logic for normal path vs Strassen-aware path.
+\end{enumerate}
+
+\subsection{Why It Helps ReLU Workloads}
+ReLU-heavy neural network activations create sparse tensors with many zeros. If zero density is \(p\), then expected useful multiplies reduce with sparsity. The sparse-aware shortcut and Strassen logic reduce unnecessary multiply work, which helps in:
+\begin{enumerate}
+    \item lowering effective compute cycles,
+    \item reducing dynamic switching activity,
+    \item improving throughput-per-watt for sparse inference pipelines.
+\end{enumerate}
+
+The benchmark trend remains aligned with:
+\[
+\text{Normal complexity } \approx O(N^3), \qquad \text{Strassen complexity } \approx O(N^{2.807})
+\]
+with approximately \(55\%\) algorithm-level multiplication/cycle reduction shown in simulation-scale estimates.
+
+\section{Architecture Diagram}
+Figure~\ref{fig:strassen-logic} shows the architecture-level dataflow used in the implemented design, including sparse detection, dual-MAC path, Strassen path, and final mode selection with INT8 saturation.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=1.8cm and 2.6cm,
+    block/.style={draw=BrandBlue, rounded corners=3pt, thick, minimum width=3.6cm, minimum height=1cm, align=center},
+    smallblock/.style={draw=BrandTeal, rounded corners=3pt, thick, minimum width=3.2cm, minimum height=0.9cm, align=center},
+    arr/.style={-{Latex[length=2.6mm]}, thick}
+]
+
+    \node[block] (in) {INT8 Matrix Inputs \(A, B\)};
+
+    \node[smallblock, below=of in] (sparse)
+    {Sparse Detector\\(zero count threshold)};
+
+    \node[smallblock, below left=of sparse] (mac)
+    {Dual-MAC Path\\(2 lanes, phased)};
+
+    \node[smallblock, below right=of sparse] (strassen)
+    {Strassen Path\\\(M_1 \ldots M_7\)};
+
+    \node[block, below=3cm of sparse] (mux)
+    {Mode Select + INT8 Saturation};
+
+    \node[block, below=of mux] (out)
+    {Result Matrix \(C\)};
+
+    \draw[arr] (in) -- (sparse);
+    \draw[arr] (sparse) -- (mac);
+    \draw[arr] (sparse) -- (strassen);
+
+    \draw[arr] (mac) -- (mux);
+    \draw[arr] (strassen) -- (mux);
+
+    \draw[arr] (mux) -- (out);
+
+\end{tikzpicture}
+\caption{Strassen-aware matrix multiplier logic used in the project.}
+\label{fig:strassen-logic}
+\end{figure}
+
+\section{Deployment Outcome on FPGA}
+\subsection{What Was Successfully Deployed}
+The project was successfully implemented and programmed on the connected FPGA board. The deployment flow now:
+\begin{enumerate}
+    \item enumerates hardware targets,
+    \item selects the actual detected FPGA part,
+    \item rebuilds with matching project part,
+    \item programs the bitstream to the detected device.
+\end{enumerate}
+
+\subsection{Issue Found and Fixed During Bring-Up}
+Initial programming failed due to part mismatch:
+\begin{itemize}
+    \item bitstream generated for \texttt{xc7z010},
+    \item connected hardware device was \texttt{xc7z007s}.
+\end{itemize}
+
+After fixing the flow to bind build part to detected target, programming completed successfully.
+
+\subsection{Message/Log Evidence (Reference)}
+Evidence from \texttt{scripts/rebuild\_and\_program.log}:
+\begin{enumerate}
+    \item \texttt{INFO : Selected FPGA : xc7z007s} (line 129)
+    \item \texttt{Bitgen Completed Successfully} (line 1980)
+    \item \texttt{STEP 6/6 : Programming selected FPGA...} (line 1997)
+    \item \texttt{INFO : Programming FPGA device: xc7z007s} (line 2015)
+    \item \texttt{SUCCESS : Cora Z7 PROGRAMMED!} (line 2031)
+\end{enumerate}
+
+The Vivado hardware message:
+\begin{quote}
+\texttt{INFO: [Labtools 27-1434] Device xc7z007s is programmed with a design that has no supported soft debug core(s) in it.}
+\end{quote}
+is expected and only indicates that no ILA/VIO debug core is instantiated.
+
+\section{Output Visibility and Hardware Restriction}
+\subsection{Current Status}
+Matrix multiplication is executing on FPGA, but visible runtime output is currently routed to \texttt{seg[6:0]} and \texttt{an[3:0]} pins intended for an external 7-segment module via PMOD mapping.
+
+\subsection{Restriction}
+Physical 7-segment display hardware was not available in the current setup. Therefore, direct visual output on-board could not be demonstrated even though programming and execution path are valid.
+
+\subsection{Future Scope}
+\begin{enumerate}
+    \item Connect external 4-digit 7-segment module on PMOD as currently constrained.
+    \item Add LED output fallback mode for immediate board-only validation.
+    \item Add UART print/debug bridge for numeric output capture.
+    \item Add ILA core for internal signal capture in Hardware Manager.
+\end{enumerate}
+
+\section{Code Snippets (Core Logic)}
+\subsection{Sparse-Aware Multiply}
+\begin{lstlisting}[style=verilogstyle,caption={Sparse-aware multiplier function.}]
+function signed [15:0] mul_sparse;
+    input signed [7:0] x;
+    input signed [7:0] y;
+    begin
+        if ((x == 8'sd0) || (y == 8'sd0))
+            mul_sparse = 16'sd0;
+        else
+            mul_sparse = x * y;
+    end
+endfunction
+\end{lstlisting}
+
+\subsection{Dual-MAC Scheduling}
+\begin{lstlisting}[style=verilogstyle,caption={Parallel dual-MAC phased execution.}]
+case (phase)
+    2'd0: begin
+        mac0_acc <= A00 * B00;
+        mac1_acc <= A00 * B01;
+        phase <= 2'd1;
+    end
+    2'd1: begin
+        result00 <= sat16_to_i8(mac0_acc + (A01 * B10));
+        result01 <= sat16_to_i8(mac1_acc + (A01 * B11));
+        phase <= 2'd2;
+    end
+    2'd2: begin
+        mac0_acc <= A10 * B00;
+        mac1_acc <= A10 * B01;
+        phase <= 2'd3;
+    end
+    default: begin
+        result10 <= sat16_to_i8(mac0_acc + (A11 * B10));
+        result11 <= sat16_to_i8(mac1_acc + (A11 * B11));
+        phase <= 2'd0;
+    end
+endcase
+\end{lstlisting}
+
+\section{Figures and Screenshots (All PNG Assets)}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{Block_Diagram.png}
+\caption{Top-level block diagram.}
+\label{fig:block-diagram}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{connected_Device.png}
+\caption{Connected device view from hardware workflow.}
+\label{fig:connected-device}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{implemented_response.png}
+\caption{Implemented design/status evidence.}
+\label{fig:implemented-response}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{output_result.png}
+\caption{Simulation/output result snapshot.}
+\label{fig:output-result}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{success.png}
+\caption{Programming success evidence snapshot.}
+\label{fig:success}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{result.png}
+\caption{Benchmark result image.}
+\label{fig:result-png}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{{strassen vs normal}.png}
+\caption{Strassen vs normal comparison chart.}
+\label{fig:strassen-vs-normal-png}
+\end{figure}
+
+\section{Benefits Summary}
+\begin{enumerate}
+    \item Successful hardware deployment on detected FPGA target \texttt{xc7z007s}.
+    \item Robust programming flow after part-aware target selection fix.
+    \item Algorithmic acceleration strategy suitable for sparse/ReLU-like workloads.
+    \item Clear next path to observable hardware output (external 7-seg or LED/UART/ILA fallback).
+\end{enumerate}
+
+\section{Conclusion}
+The implementation and deployment phase is complete from a bitstream/programming perspective. Matrix multiplication logic is running on FPGA. The main remaining limitation is output visibility due to absence of external 7-segment hardware in the current setup. With a small I/O adaptation (external 7-seg connection or LED/UART/ILA fallback), the runtime result can be directly observed on hardware.
+
+\end{document}

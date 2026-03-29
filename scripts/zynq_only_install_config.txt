@@ -1,0 +1,18 @@
+#### Xilinx Unified Installer Configuration — Zynq-7000 Modify
+# Used by install_zynq_dependencies.bat to add Zynq-7000 and 7-Series device support
+# to an existing Vivado 2025.2 installation via batch Modify mode.
+#
+# If batch mode fails (exit code != 0), run the GUI fallback instead:
+#   1. Launch: D:\Xilinaxvivado\.xinstall\2025.2\xsetup.exe
+#   2. Choose "Modify" on the Vivado ML Standard 2025.2 install.
+#   3. Under Devices, tick: Zynq-7000, 7 Series.
+#   4. Complete install (~5-15 min download).
+
+Edition=Vivado ML Standard
+Product=Vivado
+Destination=D:\Xilinaxvivado\2025.2
+Devices=Zynq-7000,7 Series
+
+# Suppress shortcut creation and disk optimisation prompts in batch mode
+CreateProgramGroupShortcuts=0
+EnableDiskUsageOptimization=0

@@ -1,0 +1,73 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Sat Mar 28 18:10:31 2026
+# Process ID         : 16684
+# Current directory  : D:/core_z7
+# Command line       : vivado.exe -mode batch -source D:/core_z7/scripts/rebuild_and_program.tcl -log D:/core_z7/scripts/rebuild_and_program.log -journal D:/core_z7/scripts/rebuild_and_program.jou
+# Log file           : D:/core_z7/scripts/rebuild_and_program.log
+# Journal file       : D:/core_z7/scripts/rebuild_and_program.jou
+# Running On         : rahul
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i5-13420H
+# CPU Frequency      : 2611 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 12
+# Host memory        : 16858 MB
+# Swap memory        : 5589 MB
+# Total Virtual      : 22448 MB
+# Available Virtual  : 2570 MB
+#-----------------------------------------------------------
+source D:/core_z7/scripts/rebuild_and_program.tcl
+# set root     "D:/core_z7"
+# set proj_xpr "$root/vivado_project/core_z7.xpr"
+# set bit_file "$root/vivado_project/core_z7.runs/impl_1/top_compare.bit"
+# proc map_hw_part_to_full_part {hw_part_short} {
+#     # Cora Z7 commonly uses either xc7z007s or xc7z010 in CLG400 package.
+#     switch -- $hw_part_short {
+#         "xc7z007s" { return "xc7z007sclg400-1" }
+#         "xc7z010"  { return "xc7z010clg400-1" }
+#         default     { return "" }
+#     }
+# }
+# puts ""
+
+# puts "===== Cora Z7 Rebuild + Program Flow ========================="
+===== Cora Z7 Rebuild + Program Flow =========================
+# puts ""
+
+# puts "STEP 0/6 : Enumerating hardware targets and selecting FPGA..."
+STEP 0/6 : Enumerating hardware targets and selecting FPGA...
+# open_hw_manager
+open_hw_manager: Time (s): cpu = 00:00:12 ; elapsed = 00:00:07 . Memory (MB): peak = 542.273 ; gain = 224.719
+# connect_hw_server -allow_non_jtag
+INFO: [Labtools 27-2285] Connecting to hw_server url TCP:localhost:3121
+INFO: [Labtools 27-2222] Launching hw_server...
+INFO: [Labtools 27-2221] Launch Output:
+
+****** Xilinx hw_server v2025.2
+  **** Build date : Oct 28 2025 at 10:03:13
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+
+INFO: [Labtools 27-3415] Connecting to cs_server url TCP:localhost:0
+INFO: [Labtools 27-3417] Launching cs_server...
+INFO: [Common 17-41] Interrupt caught. Command should exit soon.
+INFO: [Labtools 27-2221] Launch Output:
+
+
+******** Xilinx cs_server v2025.2.0
+  ****** Build date   : Nov 14 2025-04:46:52
+    **** Build number : 2025.2.1763075812
+      ** Copyright 2017-2022 Xilinx, Inc. All Rights Reserved.
+      ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+
+
+connect_hw_server: Time (s): cpu = 00:00:00 ; elapsed = 00:00:11 . Memory (MB): peak = 545.266 ; gain = 2.992
+INFO: [Common 17-344] 'connect_hw_server' was cancelled
+INFO: [Common 17-344] 'source' was cancelled
+INFO: [Common 17-206] Exiting Vivado at Sat Mar 28 18:10:53 2026...

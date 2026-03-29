@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Sat Mar 28 18:10:31 2026
+# Process ID         : 16684
+# Current directory  : D:/core_z7
+# Command line       : vivado.exe -mode batch -source D:/core_z7/scripts/rebuild_and_program.tcl -log D:/core_z7/scripts/rebuild_and_program.log -journal D:/core_z7/scripts/rebuild_and_program.jou
+# Log file           : D:/core_z7/scripts/rebuild_and_program.log
+# Journal file       : D:/core_z7/scripts/rebuild_and_program.jou
+# Running On         : rahul
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i5-13420H
+# CPU Frequency      : 2611 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 12
+# Host memory        : 16858 MB
+# Swap memory        : 5589 MB
+# Total Virtual      : 22448 MB
+# Available Virtual  : 2570 MB
+#-----------------------------------------------------------
+source D:/core_z7/scripts/rebuild_and_program.tcl

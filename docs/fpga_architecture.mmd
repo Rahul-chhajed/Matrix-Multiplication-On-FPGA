@@ -1,0 +1,16 @@
+flowchart LR
+    CLK[Clock clk] --> TOP[top_compare]
+    SEL[Select sel] --> TOP
+
+    TOP --> ACC[matrix_multiplier\nINT8 + dual-MAC + sparse-aware Strassen]
+    TOP --> NORM[normal_matrix_multiplier\nINT8 baseline]
+
+    ACC --> MUX[Top compare mux]
+    NORM --> MUX
+
+    MUX --> DISP[seven_seg_display]
+    DISP --> AN[an[3:0]]
+    DISP --> SEG[seg[6:0]]
+
+    TB[testbench] --> TOP
+    TB --> BENCH[1024x1024 benchmark print]

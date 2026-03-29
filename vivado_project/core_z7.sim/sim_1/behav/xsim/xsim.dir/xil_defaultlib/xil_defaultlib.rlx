@@ -1,0 +1,10 @@
+0.7
+2020.2
+Nov 14 2025
+19:37:27
+D:/core_z7/rtl/matrix_multiplier.v,1774733511,verilog,,D:/core_z7/rtl/normal_matrix_multiplier.v,,matrix_multiplier,,,../../../../../../Xilinaxvivado/2025.2/Vivado/data/rsb/busdef,,,,,
+D:/core_z7/rtl/normal_matrix_multiplier.v,1774698184,verilog,,D:/core_z7/rtl/seven_seg_display.v,,normal_matrix_multiplier,,,../../../../../../Xilinaxvivado/2025.2/Vivado/data/rsb/busdef,,,,,
+D:/core_z7/rtl/seven_seg_display.v,1774634603,verilog,,D:/core_z7/rtl/top_compare.v,,seven_seg_display,,,../../../../../../Xilinaxvivado/2025.2/Vivado/data/rsb/busdef,,,,,
+D:/core_z7/rtl/top_compare.v,1774634603,verilog,,D:/core_z7/sim/testbench.v,,top_compare,,,../../../../../../Xilinaxvivado/2025.2/Vivado/data/rsb/busdef,,,,,
+D:/core_z7/sim/testbench.v,1774734196,verilog,,,,testbench,,,../../../../../../Xilinaxvivado/2025.2/Vivado/data/rsb/busdef,,,,,
+D:/core_z7/vivado_project/core_z7.sim/sim_1/behav/xsim/glbl.v,1756381829,verilog,,,,glbl,,,,,,,,

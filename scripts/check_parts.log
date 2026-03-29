@@ -1,0 +1,117 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Sat Mar 28 17:42:40 2026
+# Process ID         : 11300
+# Current directory  : D:/core_z7/scripts
+# Command line       : vivado.exe -mode batch -source D:/core_z7/scripts/check_parts.tcl -log D:/core_z7/scripts/check_parts.log -journal D:/core_z7/scripts/check_parts.jou
+# Log file           : D:/core_z7/scripts/check_parts.log
+# Journal file       : D:/core_z7/scripts/check_parts.jou
+# Running On         : rahul
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i5-13420H
+# CPU Frequency      : 2611 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 12
+# Host memory        : 16858 MB
+# Swap memory        : 7105 MB
+# Total Virtual      : 23963 MB
+# Available Virtual  : 4879 MB
+#-----------------------------------------------------------
+source D:/core_z7/scripts/check_parts.tcl
+# puts ""
+
+# puts "===== ALL Installed Families ====================================="
+===== ALL Installed Families =====================================
+# set families {}
+# foreach p [get_parts] {
+#     set f [get_property FAMILY $p]
+#     if {[lsearch $families $f] == -1} { lappend families $f }
+# }
+# foreach f [lsort $families] { puts "  FAMILY: $f" }
+  FAMILY: aartix7
+  FAMILY: artix7
+  FAMILY: artix7l
+  FAMILY: azynq
+  FAMILY: azynquplus
+  FAMILY: zynq
+  FAMILY: zynquplus
+# puts ""
+
+# puts "===== Parts matching xc7z* (Zynq-7000) =========================="
+===== Parts matching xc7z* (Zynq-7000) ==========================
+# set zynq_parts [get_parts xc7z*]
+# if {[llength $zynq_parts] == 0} {
+#     puts "  NONE -- Zynq-7000 is NOT installed."
+# } else {
+#     foreach p $zynq_parts { puts "  $p" }
+# }
+  xc7z010iclg225-1L
+  xc7z010iclg400-1L
+  xc7z010clg400-1
+  xc7z010clg400-2
+  xc7z010clg400-3
+  xc7z010clg225-1
+  xc7z010clg225-2
+  xc7z010clg225-3
+  xc7z007sclg400-1
+  xc7z007sclg400-2
+  xc7z007sclg225-1
+  xc7z007sclg225-2
+  xc7z015iclg485-1L
+  xc7z015clg485-1
+  xc7z015clg485-2
+  xc7z015clg485-3
+  xc7z012sclg485-1
+  xc7z012sclg485-2
+  xc7z020iclg484-1L
+  xc7z020iclg400-1L
+  xc7z014sclg484-1
+  xc7z014sclg484-2
+  xc7z014sclg400-1
+  xc7z014sclg400-2
+  xc7z020clg484-1
+  xc7z020clg484-2
+  xc7z020clg484-3
+  xc7z020clg400-1
+  xc7z020clg400-2
+  xc7z020clg400-3
+  xc7z030ifbg484-2L
+  xc7z030ifbg676-2L
+  xc7z030ifbv484-2L
+  xc7z030ifbv676-2L
+  xc7z030iffg676-2L
+  xc7z030iffv676-2L
+  xc7z030isbg485-2L
+  xc7z030isbv485-2L
+  xc7z030sbg485-1
+  xc7z030sbg485-2
+  xc7z030sbg485-3
+  xc7z030sbv485-1
+  xc7z030sbv485-2
+  xc7z030sbv485-3
+  xc7z030fbg484-1
+  xc7z030fbg484-2
+  xc7z030fbg484-3
+  xc7z030fbg676-1
+  xc7z030fbg676-2
+  xc7z030fbg676-3
+  xc7z030fbv484-1
+  xc7z030fbv484-2
+  xc7z030fbv484-3
+  xc7z030fbv676-1
+  xc7z030fbv676-2
+  xc7z030fbv676-3
+  xc7z030ffg676-1
+  xc7z030ffg676-2
+  xc7z030ffg676-3
+  xc7z030ffv676-1
+  xc7z030ffv676-2
+  xc7z030ffv676-3
+# puts "=================================================================="
+==================================================================
+# exit
+INFO: [Common 17-206] Exiting Vivado at Sat Mar 28 17:42:43 2026...

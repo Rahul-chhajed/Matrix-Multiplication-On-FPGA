@@ -1,0 +1,56 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Sat Mar 28 17:43:47 2026
+# Process ID         : 14164
+# Current directory  : D:/core_z7/scripts
+# Command line       : vivado.exe -mode batch -source D:/core_z7/scripts/create_core_z7_project.tcl -log D:/core_z7/scripts/create_core_z7_project.log -journal D:/core_z7/scripts/create_core_z7_project.jou
+# Log file           : D:/core_z7/scripts/create_core_z7_project.log
+# Journal file       : D:/core_z7/scripts/create_core_z7_project.jou
+# Running On         : rahul
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i5-13420H
+# CPU Frequency      : 2611 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 12
+# Host memory        : 16858 MB
+# Swap memory        : 7035 MB
+# Total Virtual      : 23893 MB
+# Available Virtual  : 4801 MB
+#-----------------------------------------------------------
+source D:/core_z7/scripts/create_core_z7_project.tcl
+# set root      "D:/core_z7"
+# set proj_dir  "$root/vivado_project"
+# set target_part "xc7z010clg400-1"
+# puts ""
+
+# puts "===== Cora Z7 Project Creation =========================="
+===== Cora Z7 Project Creation ==========================
+# puts "  Target part : $target_part"
+  Target part : xc7z010clg400-1
+# puts "  Project dir : $proj_dir"
+  Project dir : D:/core_z7/vivado_project
+# puts ""
+
+# set zynq7_parts [get_parts -filter {FAMILY == zynq7}]
+# if {[llength $zynq7_parts] == 0} {
+#     puts "ERROR: Zynq-7000 (zynq7) family is NOT installed in this Vivado."
+#     puts ""
+#     puts "Fix: Run   D:/core_z7/scripts/install_zynq_dependencies.bat"
+#     puts "     OR open Xilinx Unified Installer -> Modify Vivado 2025.2"
+#     puts "           -> tick Zynq-7000 + 7 Series -> Install."
+#     puts ""
+#     puts "After installing, re-run this script."
+#     exit 1
+# }
+ERROR: Zynq-7000 (zynq7) family is NOT installed in this Vivado.
+
+Fix: Run   D:/core_z7/scripts/install_zynq_dependencies.bat
+     OR open Xilinx Unified Installer -> Modify Vivado 2025.2
+           -> tick Zynq-7000 + 7 Series -> Install.
+
+After installing, re-run this script.
+INFO: [Common 17-206] Exiting Vivado at Sat Mar 28 17:43:50 2026...

@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Sat Mar 28 16:39:33 2026
+# Process ID         : 17228
+# Current directory  : D:/HDL/FPGA_Matrix_Multiplication/FPGA_Hardware Accelerator
+# Command line       : vivado.exe -mode batch -source D:/core_z7/scripts/create_core_z7_project.tcl -log D:/core_z7/scripts/create_core_z7_project.log -journal D:/core_z7/scripts/create_core_z7_project.jou
+# Log file           : D:/core_z7/scripts/create_core_z7_project.log
+# Journal file       : D:/core_z7/scripts/create_core_z7_project.jou
+# Running On         : rahul
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i5-13420H
+# CPU Frequency      : 2611 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 12
+# Host memory        : 16858 MB
+# Swap memory        : 3623 MB
+# Total Virtual      : 20482 MB
+# Available Virtual  : 3669 MB
+#-----------------------------------------------------------
+source D:/core_z7/scripts/create_core_z7_project.tcl
